@@ -1,0 +1,256 @@
+<!doctype html>
+<!--
+  PF70 Driver Lab
+  Procedência da mídia:
+  - Vídeo da abertura, fotos (grid-equipe, pedro-em-pista, curva) e logo: material da própria PF70,
+    enviado pelo cliente / site driverlab.lovable.app.
+  - Ícones de interface: Solar (Iconify, licença CC BY 4.0), em assets/icons.
+  - Bibliotecas: GSAP 3.15.1 com ScrollTrigger e SplitText (licença padrão gratuita da GSAP), Lenis 1.3.31 (MIT), em assets/vendor.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // "pre" segura a primeira tela até a entrada começar; some sozinho em 2,5 s se algo falhar
+    (function (c) { c.add("js"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { c.add("pre"); setTimeout(function () { c.remove("pre"); }, 2500); } })(document.documentElement.classList);
+  </script>
+  <title>PF70 Driver Lab · Equipe e escola de kart em Arujá</title>
+  <meta name="description" content="Aulas, treinos e aluguel de kart com a equipe PF70 na V11 Arena Kart, em Arujá, SP.">
+  <meta property="og:title" content="PF70 Driver Lab · Da base às pistas">
+  <meta property="og:description" content="Aulas, treinos e aluguel de kart com a equipe PF70 na V11 Arena Kart, em Arujá, SP.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="PF70 Driver Lab, início">
+    <img src="assets/logo.png" alt="PF70 Driver Lab" class="marca-logo" width="480" height="204">
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#pista">Aulas e treinos</a>
+    <a href="#pilotos">Pilotos</a>
+    <a href="#visita">Nossa base</a>
+  </nav>
+  <a href="#visita" class="botao botao--topo" data-whats>Agendar treino</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <section id="inicio" class="cine" style="--altura: 380svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.3" data-lado="esquerda">
+        <h1>Da base <span class="vermelho">às pistas</span></h1>
+        <p class="apoio">Aulas, treinos e aluguel de kart com a equipe PF70, na V11 Arena Kart, em Arujá.</p>
+        <div class="acoes">
+          <a href="#visita" class="botao" data-whats>Agendar treino <svg class="icone" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a>
+          <a href="#pista" class="botao botao--secundario">Ver aulas e treinos</a>
+        </div>
+      </div>
+      <div class="momento" data-de="0.36" data-ate="0.64" data-lado="esquerda">
+        <p class="destaque">Treino com <span class="vermelho">quem corre</span></p>
+        <p class="apoio">Pedro Freitas está no kart desde criança e já disputou a AMG Cup.</p>
+      </div>
+      <div class="momento" data-de="0.72" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Kart adulto <span class="vermelho">e júnior</span></p>
+        <p class="apoio">Os karts da equipe, prontos para a sua primeira volta.</p>
+        <div class="acoes"><a href="#visita" class="botao" data-whats>Agendar treino <svg class="icone" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="zebra" aria-hidden="true"></div>
+
+  <section id="pista" class="secao" data-secao="lista">
+    <div class="contem lista-grade">
+      <div class="lista-cabeca">
+        <p class="rotulo">Na pista</p>
+        <h2>Aulas, treinos e <span class="vermelho">kart para alugar</span></h2>
+        <p>Tudo acontece na V11 Arena Kart, em Arujá. Valores e horários são combinados pelo WhatsApp, conforme a pista livre.</p>
+        <a href="#visita" class="link" data-whats>Agendar treino</a>
+      </div>
+      <div>
+        <p class="lista-grupo">Com horário combinado pelo WhatsApp</p>
+        <ul class="itens">
+          <li class="item"><div><h3>Aulas de kart</h3><p>Primeiros passos com a orientação de um piloto da equipe.</p></div></li>
+          <li class="item"><div><h3>Treinos com a equipe</h3><p>Sessões de pista para ganhar técnica e consistência volta a volta.</p></div></li>
+          <li class="item"><div><h3>Aluguel de kart</h3><p>Kart adulto ou júnior da PF70, acertado na nossa oficina.</p></div></li>
+          <li class="item"><div><h3>Oficina de kart</h3><p>Preparação e acerto do kart no paddock, antes do treino ou da prova.</p></div></li>
+        </ul>
+        <p class="lista-grupo">Em breve</p>
+        <ul class="itens">
+          <li class="item"><div><h3>Coaching</h3><p>Acompanhamento técnico de pilotos, treino após treino.</p></div></li>
+          <li class="item"><div><h3>Formação de pilotos</h3><p>Desenvolvimento da base à competição.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilotos" class="secao secao--tom pilotos" data-secao="dupla">
+    <div class="contem">
+      <div>
+        <p class="rotulo">Equipe</p>
+        <h2>Os pilotos <span class="vermelho">da PF70</span></h2>
+      </div>
+
+      <article class="piloto dupla-grade">
+        <figure class="dupla-foto piloto-foto">
+          <img src="assets/img/pedro-em-pista.webp" alt="Pedro Freitas no kart 70, com o nome dele na lateral, em velocidade na reta" loading="lazy" width="1539" height="1022" style="object-position: 86% 50%">
+        </figure>
+        <div>
+          <h3 class="piloto-nome">Pedro Freitas</h3>
+          <p class="piloto-funcao">Piloto · Coach · Performance</p>
+          <p>Pedro Freitas iniciou sua trajetória no kart ainda criança e construiu sua experiência dentro do automobilismo ao longo de mais de uma década de competição.</p>
+          <p>Além da experiência no kart, Pedro também já competiu na AMG Cup, ampliando sua experiência dentro do automobilismo.</p>
+          <p class="piloto-destaque">Hoje, essa experiência também faz parte da proposta da PF70 Driver Lab: transformar conhecimento de pista em desenvolvimento para novos pilotos.</p>
+          <dl class="fatos">
+            <dt>Começou</dt><dd>No kart, ainda criança</dd>
+            <dt>Correu</dt><dd>Kart e AMG Cup</dd>
+            <dt>Na PF70</dt><dd>Piloto e coach</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="piloto dupla-grade piloto--invertido">
+        <figure class="dupla-foto piloto-foto" data-amostra>
+          <img src="assets/img/grid-equipe.webp" alt="Piloto da PF70 subindo no kart 70 no grid, com a equipe ao lado" loading="lazy" width="1083" height="1920">
+        </figure>
+        <div data-amostra>
+          <h3 class="piloto-nome">Luccas Luiz</h3>
+          <p class="piloto-funcao">Piloto · CEO</p>
+          <p>Luccas Luiz divide o tempo entre a pista e a gestão da equipe. É ele quem organiza o calendário de treinos, cuida da estrutura dos karts e acompanha de perto a evolução de cada aluno.</p>
+          <p class="piloto-destaque">Na pista, corre pela PF70 no Campeonato V11 Arena Kart, em Arujá, ao lado dos pilotos que a equipe forma.</p>
+          <dl class="fatos">
+            <dt>Na PF70</dt><dd>Piloto e CEO</dd>
+            <dt>Pista</dt><dd>V11 Arena Kart, Arujá</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Sobre a PF70">
+    <div class="contem sobre-grade">
+      <div>
+        <p class="rotulo">Sobre a PF70</p>
+        <p class="frase-grande">Experiência de pista. <span class="vermelho">Desenvolvimento de pilotos.</span></p>
+      </div>
+      <div>
+        <p class="sobre-texto">A PF70 nasceu no kart competitivo e hoje leva essa experiência para quem está começando.</p>
+        <p>Corremos o campeonato, preparamos os karts na nossa própria oficina e ensinamos quem quer começar ou evoluir, da base às pistas.</p>
+        <p class="numero"><span class="numero-valor">+12</span><span class="numero-rotulo">anos de experiência em pista</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="passos">
+    <div class="contem">
+      <div>
+        <p class="rotulo">Da base às pistas</p>
+        <h2>Do primeiro treino <span class="vermelho">ao campeonato</span></h2>
+      </div>
+      <ol class="passos">
+        <li><h3>Formação</h3><p>Os primeiros passos no kart, com um piloto da equipe ao lado da pista.</p></li>
+        <li><h3>Performance</h3><p>Técnica, consistência e evolução volta a volta, nos treinos com a PF70.</p></li>
+        <li><h3>Competição</h3><p>Correr pela equipe no Campeonato V11 Arena Kart, quando o treino já virou ritmo de prova.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/img/curva.webp" alt="Kart 70 da PF70 contornando a curva, com a zebra e a barreira de pneus ao fundo" loading="lazy" width="1290" height="847">
+  </figure>
+
+  <section class="secao secao--tom" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <div>
+        <p class="rotulo">Dúvidas</p>
+        <h2>Antes da <span class="vermelho">primeira volta</span></h2>
+      </div>
+      <div>
+        <details class="pergunta"><summary>Preciso ter kart próprio?</summary><p>Não. A equipe tem dois karts adultos e um júnior para aula, treino e aluguel. <span data-amostra>Sobre capacete e macacão, pergunte no WhatsApp ao agendar.</span></p></details>
+        <details class="pergunta" data-amostra><summary>Criança pode começar?</summary><p>Pode, temos kart júnior. A idade e a altura mínimas são confirmadas pelo WhatsApp.</p></details>
+        <details class="pergunta"><summary>Onde são as aulas e os treinos?</summary><p>Na V11 Arena Kart, em Arujá (SP), a mesma pista em que a equipe corre o campeonato.</p></details>
+        <details class="pergunta" data-amostra><summary>Quanto custa?</summary><p>Depende da sessão e do kart. Mande uma mensagem dizendo se é aula, treino ou aluguel e respondemos com o valor e os horários livres.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita">
+    <div class="contem visita-grade">
+      <div class="visita-dados">
+        <p class="rotulo">Nossa base</p>
+        <h2>V11 Arena Kart, <span class="vermelho">Arujá</span></h2>
+        <p>Aulas, treinos e provas da equipe acontecem em Arujá. Para agendar, chame no WhatsApp e diga se é aula, treino ou aluguel.</p>
+        <div class="acoes">
+          <a class="botao" data-whats href="#visita">Agendar pelo WhatsApp <svg class="icone" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a>
+          <a class="botao botao--secundario" href="https://www.google.com/maps/search/?api=1&amp;query=V11+Arena+Kart+Aruj%C3%A1+SP" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg> Como chegar</a>
+        </div>
+      </div>
+      <dl class="fatos fatos--visita">
+        <dt>Pista</dt><dd>V11 Arena Kart, Arujá, SP</dd>
+        <dt>WhatsApp</dt><dd><a class="link" data-whats href="#visita">(11) 93707-4254</a></dd>
+        <dt>Instagram</dt><dd><a class="link" href="https://instagram.com/pf70lab" target="_blank" rel="noopener">@pf70lab</a></dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<div class="zebra" aria-hidden="true"></div>
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-lema">Da base <span class="vermelho">às pistas</span></p>
+    <img src="assets/logo.png" alt="PF70 Driver Lab" class="rodape-logo" width="480" height="204" loading="lazy">
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Base</p>
+        <p>V11 Arena Kart</p>
+        <p>Arujá, SP</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="#visita">WhatsApp</a></p>
+        <p><a href="https://instagram.com/pf70lab" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Na página</p>
+        <p><a href="#pista">Aulas e treinos</a></p>
+        <p><a href="#pilotos">Pilotos</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Da base às pistas</p>
+        <p>© <span data-ano>2026</span> PF70 Driver Lab</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" href="#visita">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

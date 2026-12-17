@@ -1,0 +1,78 @@
+{
+  "nome": "PF70 Driver Lab",
+  "slug": "pf70-driver-lab",
+  "negocio": "Equipe de kart, escola de pilotagem, oficina de kart, coaching e aluguel de karts. Base na V11 Arena Kart, Arujá, SP",
+  "publico": "Pilotos amadores e pessoas que querem começar a correr de kart, Arujá e região, SP",
+  "acao": "agendar",
+  "identidade": {
+    "cores": {
+      "fundo": "#111214",
+      "texto": "#f1efe9",
+      "acento": "#d8262c"
+    },
+    "fontes": {
+      "titulo": "Antonio",
+      "texto": "Archivo"
+    },
+    "clima": ["competitivo"],
+    "tema": "escuro"
+  },
+  "logo": "/home/ettore/Work/studies/websites/pf70_kartlab/fonte/pf70-logo.png",
+  "material_real": {
+    "fotos_proprias": "/home/ettore/Downloads/kart",
+    "cardapio": "Serviços: Aulas de kart (consulte disponibilidade), Treinos com a equipe (consulte disponibilidade), Aluguel de kart, Coaching (em breve), Formação de pilotos (em breve)",
+    "precos": {},
+    "horarios": "",
+    "endereco": "V11 Arena Kart, Arujá, SP",
+    "numeros_reais": [
+      "+12 anos de experiência",
+      "2 karts tamanho adulto",
+      "1 kart júnior",
+      "kart número 70",
+      "Pedro Freitas: mais de uma década de competição, correu a AMG Cup",
+      "Campeonato V11 Arena Kart"
+    ]
+  },
+  "copy": {
+    "frase_abertura": "Da base às pistas",
+    "diferenciais": [
+      "pilotos da equipe ensinam: Pedro Freitas (piloto, coach, performance) e Luccas Luiz (piloto, CEO)",
+      "karts próprios, adulto e júnior",
+      "formação, performance e competição na mesma equipe"
+    ],
+    "textos_prontos": "Da base às pistas. Mais do que competir, queremos desenvolver pilotos. (fonte: https://driverlab.lovable.app)",
+    "depoimentos_reais": []
+  },
+  "referencias": ["https://driverlab.lovable.app (só conteúdo e fotos, não o layout)"],
+  "whatsapp": {
+    "numero": "5511937074254",
+    "mensagem": "Olá! Quero agendar uma aula ou treino de kart com a PF70."
+  },
+  "instagram": "https://instagram.com/pf70lab",
+  "email_contato": "",
+  "secoes": [
+    "frase: a equipe",
+    "lista: aulas, treinos, aluguel, coaching, formação",
+    "foto-cheia: Pedro em pista",
+    "passos: formação, performance, competição",
+    "dupla: os pilotos (grid da equipe)",
+    "perguntas",
+    "visita: V11 Arena Kart, WhatsApp, Instagram"
+  ],
+  "direcao": {
+    "negocio": "Equipe de kart que ensina, treina e aluga kart na V11 Arena Kart, em Arujá",
+    "acao": "Agendar aula ou treino pelo WhatsApp",
+    "carater": "competitivo, de paddock, direto",
+    "mundo": "asfalto, zebra vermelha e branca, placa amarela do número 70, tenda do paddock",
+    "momento": "o filme do kart 70 na curva e a foto do Pedro em pista",
+    "assinatura": "a zebra vermelha e branca da borda da pista como faixa de transição"
+  },
+  "conceito": "Da base às pistas",
+  "midia": {
+    "video": "pronto",
+    "video_arquivo": "/home/ettore/Downloads/Kart_team_driving_on_circuit_94a13895.mp4",
+    "fotos": ["proprias"],
+    "fotos_pasta": "/home/ettore/Downloads/kart"
+  },
+  "modelos": {}
+}
