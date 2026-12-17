@@ -102,46 +102,46 @@
     </div>
   </section>
 
-  <section id="pilotos" class="secao secao--tom pilotos" data-secao="dupla">
+  <section id="pilotos" class="secao tema-vermelho pilotos-abre" data-secao="pilotos">
     <div class="contem">
-      <div>
-        <p class="rotulo">Equipe</p>
-        <h2>Os pilotos <span class="vermelho">da PF70</span></h2>
-      </div>
+      <p class="rotulo">Equipe</p>
+      <h2>Os pilotos <span class="vermelho">da PF70</span></h2>
+      <p class="pilotos-nomes">Pedro Freitas e Luccas Luiz</p>
+    </div>
+  </section>
 
-      <article class="piloto dupla-grade">
-        <figure class="dupla-foto piloto-foto">
-          <img src="assets/img/pedro-em-pista.webp" alt="Pedro Freitas no kart 70, com o nome dele na lateral, em velocidade na reta" loading="lazy" width="1539" height="1022" style="object-position: 86% 50%">
-        </figure>
-        <div>
-          <h3 class="piloto-nome">Pedro Freitas</h3>
-          <p class="piloto-funcao">Piloto · Coach · Performance</p>
-          <p>Pedro Freitas iniciou sua trajetória no kart ainda criança e construiu sua experiência dentro do automobilismo ao longo de mais de uma década de competição.</p>
-          <p>Além da experiência no kart, Pedro também já competiu na AMG Cup, ampliando sua experiência dentro do automobilismo.</p>
-          <p class="piloto-destaque">Hoje, essa experiência também faz parte da proposta da PF70 Driver Lab: transformar conhecimento de pista em desenvolvimento para novos pilotos.</p>
-          <dl class="fatos">
-            <dt>Começou</dt><dd>No kart, ainda criança</dd>
-            <dt>Correu</dt><dd>Kart e AMG Cup</dd>
-            <dt>Na PF70</dt><dd>Piloto e coach</dd>
-          </dl>
-        </div>
-      </article>
+  <!-- Cada piloto ocupa uma tela inteira: foto e texto sem precisar rolar -->
+  <section class="piloto piloto-tela" data-secao="piloto" aria-labelledby="piloto-pedro">
+    <figure class="piloto-foto">
+      <img src="assets/img/pedro-em-pista.webp" alt="Pedro Freitas no kart 70, com o nome dele na lateral, em velocidade na reta" loading="lazy" width="1539" height="1022" style="object-position: 86% 50%">
+    </figure>
+    <div class="piloto-texto">
+      <h3 class="piloto-nome" id="piloto-pedro">Pedro Freitas</h3>
+      <p class="piloto-funcao">Piloto · Coach · Performance</p>
+      <p>Pedro Freitas iniciou sua trajetória no kart ainda criança e construiu sua experiência dentro do automobilismo ao longo de mais de uma década de competição.</p>
+      <p>Além da experiência no kart, Pedro também já competiu na AMG Cup, ampliando sua experiência dentro do automobilismo.</p>
+      <p class="piloto-destaque">Hoje, essa experiência também faz parte da proposta da PF70 Driver Lab: transformar conhecimento de pista em desenvolvimento para novos pilotos.</p>
+      <dl class="fatos fatos--linha">
+        <div><dt>Começou</dt><dd>No kart, ainda criança</dd></div>
+        <div><dt>Correu</dt><dd>Kart e AMG Cup</dd></div>
+        <div><dt>Na PF70</dt><dd>Piloto e coach</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <article class="piloto dupla-grade piloto--invertido">
-        <figure class="dupla-foto piloto-foto" data-amostra>
-          <img src="assets/img/grid-equipe.webp" alt="Piloto da PF70 subindo no kart 70 no grid, com a equipe ao lado" loading="lazy" width="1083" height="1920">
-        </figure>
-        <div data-amostra>
-          <h3 class="piloto-nome">Luccas Luiz</h3>
-          <p class="piloto-funcao">Piloto · CEO</p>
-          <p>Luccas Luiz divide o tempo entre a pista e a gestão da equipe. É ele quem organiza o calendário de treinos, cuida da estrutura dos karts e acompanha de perto a evolução de cada aluno.</p>
-          <p class="piloto-destaque">Na pista, corre pela PF70 no Campeonato V11 Arena Kart, em Arujá, ao lado dos pilotos que a equipe forma.</p>
-          <dl class="fatos">
-            <dt>Na PF70</dt><dd>Piloto e CEO</dd>
-            <dt>Pista</dt><dd>V11 Arena Kart, Arujá</dd>
-          </dl>
-        </div>
-      </article>
+  <section class="piloto piloto-tela piloto--invertido tema-claro" data-secao="piloto" aria-labelledby="piloto-luccas">
+    <figure class="piloto-foto" data-amostra>
+      <img src="assets/img/grid-equipe.webp" alt="Piloto da PF70 subindo no kart 70 no grid, com a equipe ao lado" loading="lazy" width="1083" height="1920">
+    </figure>
+    <div class="piloto-texto" data-amostra>
+      <h3 class="piloto-nome" id="piloto-luccas">Luccas Luiz</h3>
+      <p class="piloto-funcao">Piloto · CEO</p>
+      <p>Luccas Luiz divide o tempo entre a pista e a gestão da equipe. É ele quem organiza o calendário de treinos, cuida da estrutura dos karts e acompanha de perto a evolução de cada aluno.</p>
+      <p class="piloto-destaque">Na pista, corre pela PF70 no Campeonato V11 Arena Kart, em Arujá, ao lado dos pilotos que a equipe forma.</p>
+      <dl class="fatos fatos--linha">
+        <div><dt>Na PF70</dt><dd>Piloto e CEO</dd></div>
+        <div><dt>Pista</dt><dd>V11 Arena Kart, Arujá</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -159,7 +159,7 @@
     </div>
   </section>
 
-  <section class="secao" data-secao="passos">
+  <section class="secao secao--tom" data-secao="passos">
     <div class="contem">
       <div>
         <p class="rotulo">Da base às pistas</p>
@@ -177,7 +177,7 @@
     <img src="assets/img/curva.webp" alt="Kart 70 da PF70 contornando a curva, com a zebra e a barreira de pneus ao fundo" loading="lazy" width="1290" height="847">
   </figure>
 
-  <section class="secao secao--tom" data-secao="perguntas">
+  <section class="secao tema-claro" data-secao="perguntas">
     <div class="contem perguntas-grade">
       <div>
         <p class="rotulo">Dúvidas</p>

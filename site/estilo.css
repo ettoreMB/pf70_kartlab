@@ -26,6 +26,16 @@
   --whats-icone: #f4fbf6;
 
   --mascara: #000;
+  --sombra-camada: rgb(0 0 0 / 0.6);
+
+  /* Temas por seção: papel claro (Luccas, perguntas) e faixa vermelha (pilotos) */
+  --preto: #0a0a0b;
+  --branco: #ffffff;
+  --papel: #f1eee8; --papel-2: #e7e3db; --papel-3: #dcd7cd;
+  --grafite: #111113; --grafite-2: #45454b; --grafite-3: #5e5e66;
+  --grafite-linha: rgb(17 17 19 / 0.12); --grafite-linha-forte: rgb(17 17 19 / 0.28);
+  --acento-escuro: #c41d24;  /* texto pequeno em vermelho sobre o papel: 5:1 */
+  --branco-2: rgb(255 255 255 / 0.9); --branco-linha: rgb(255 255 255 / 0.28);
 
   /* Saira Condensed itálica: inclinada e pesada como o logo PF70. Archivo: robusta, de oficina */
   --fonte-titulo: "Saira Condensed", "Arial Narrow", sans-serif;
@@ -330,13 +340,6 @@ html:not(.js) .momento ~ .momento { display: none; }
 .passos h3 { font-size: clamp(28px, 2.4vw, 36px); }
 
 /* Pilotos: um bloco por piloto, foto e texto alternando de lado */
-.pilotos h2 { margin-bottom: var(--e8); }
-.piloto + .piloto { margin-top: var(--e10); padding-top: var(--e10); border-top: 1px solid var(--linha); }
-.piloto--invertido { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.piloto--invertido .piloto-foto { order: 2; }
-.piloto-foto { aspect-ratio: 4 / 5; }
-.piloto-nome { font-size: clamp(56px, 6.4vw, 104px); font-weight: 800; line-height: 0.88; margin-bottom: var(--e4); }
-.piloto-funcao { color: var(--acento-claro); font: 600 14px/1.4 var(--fonte-texto); text-transform: uppercase; letter-spacing: 0.24em; margin-bottom: var(--e6); }
 .piloto-destaque { color: var(--texto); }
 
 /* Cor e detalhe: palavra-chave em vermelho, rótulo com traço, fundos alternados */
@@ -367,12 +370,54 @@ html:not(.js) .momento ~ .momento { display: none; }
 .botao:hover .icone[class] { translate: 2px -2px; }
 .botao--secundario:hover .icone { translate: none; }
 
+/* ── Temas por seção: os tokens mudam dentro da seção e tudo acompanha ── */
+.tema-claro {
+  --fundo: var(--papel); --superficie: var(--papel-2); --superficie-2: var(--papel-3);
+  --texto: var(--grafite); --texto-2: var(--grafite-2); --texto-3: var(--grafite-3);
+  --linha: var(--grafite-linha); --linha-forte: var(--grafite-linha-forte);
+  --acento-claro: var(--acento-escuro);
+  --foco: var(--grafite);
+  background: var(--fundo); color: var(--texto);
+}
+.tema-vermelho {
+  --fundo: var(--acento); --texto: var(--branco); --texto-2: var(--branco-2);
+  --acento-claro: var(--branco); --linha: var(--branco-linha); --foco: var(--branco);
+  background: var(--fundo); color: var(--texto);
+}
+.tema-vermelho .vermelho { color: var(--preto); }
+.tema-vermelho .rotulo::before { background: var(--preto); }
+.tema-claro + .secao, .tema-vermelho + .secao, .secao + .tema-claro { border-top-color: transparent; }
+
+/* Pilotos: faixa vermelha de abertura e uma tela inteira por piloto */
+.pilotos-abre { padding-block: clamp(80px, 16svh, 160px); }
+.pilotos-abre h2 { font-size: clamp(56px, 9vw, 152px); line-height: 0.88; max-width: none; margin-bottom: var(--e5); }
+.pilotos-nomes { margin: 0; font: 600 clamp(17px, 1.4vw, 21px)/1.4 var(--fonte-texto); color: var(--texto); }
+
+.piloto-tela {
+  min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--superficie); position: relative;
+}
+.piloto-tela .piloto-foto { margin: 0; order: 2; position: relative; overflow: hidden; background: var(--superficie-2); min-height: 100%; }
+.piloto-tela .piloto-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piloto--invertido .piloto-foto { order: 0; }
+.piloto--invertido.tema-claro { background: var(--fundo); }
+.piloto-texto {
+  align-self: center; width: 100%; max-width: 680px; justify-self: end;
+  padding: calc(72px + clamp(24px, 5svh, 56px)) clamp(32px, 5vw, 80px) clamp(32px, 6svh, 64px) var(--gutter);
+}
+.piloto--invertido .piloto-texto { justify-self: start; padding-inline: clamp(32px, 5vw, 80px) var(--gutter); }
+.piloto-nome { font-size: clamp(52px, min(6.4vw, 11svh), 112px); font-weight: 800; line-height: 0.88; margin-bottom: var(--e4); }
+.piloto-funcao { color: var(--acento-claro); font: 600 14px/1.4 var(--fonte-texto); text-transform: uppercase; letter-spacing: 0.24em; margin-bottom: clamp(16px, 3.4svh, 32px); }
+.piloto-texto > p:not(.piloto-funcao) { font-size: clamp(15px, min(1.15vw, 2.1svh), 18px); line-height: 1.55; max-width: 52ch; }
+.fatos--linha { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--e5); margin-top: clamp(16px, 3.4svh, 32px); }
+.fatos--linha div { display: grid; gap: var(--e1); align-content: start; }
+.fatos--linha dt { font-size: 13px; }
+.fatos--linha dd { font-size: clamp(14px, 1vw, 16px); line-height: 1.35; }
+
 /* ── Celular e tablet ──────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .lista-grade, .dupla-grade, .dupla--invertida .dupla-grade, .perguntas-grade, .visita-grade, .sobre-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
-  .dupla--invertida .dupla-foto, .piloto--invertido .piloto-foto { order: 0; }
-  .piloto--invertido { grid-template-columns: minmax(0, 1fr); }
-  .piloto + .piloto { margin-top: var(--e8); padding-top: var(--e8); }
+  .dupla--invertida .dupla-foto { order: 0; }
   .lista-cabeca { position: static; }
   .dupla-foto { aspect-ratio: 4 / 3; }
 }
@@ -413,3 +458,41 @@ html:not(.js) .momento ~ .momento { display: none; }
   .js .momento--primeiro > * { opacity: 1; }
   .momento ~ .momento { display: none; }
 }
+
+/* ── Empilhamento (só com movimento, ligado pelo app.js): cada seção para e a próxima sobe por cima ── */
+.empilhar .camada {
+  position: sticky; /* o "top" vem do app.js: pé da seção no pé da tela */
+  background-color: var(--fundo);
+  scale: calc(1 - var(--cobre, 0) * 0.05);
+  transform-origin: 50% calc(100% - 50svh); /* recua em torno do meio da parte que ainda aparece */
+}
+.empilhar .secao--tom.camada { background-color: var(--superficie); }
+.empilhar .foto-cheia.camada, .empilhar .piloto-tela.camada:not(.tema-claro) { background-color: var(--superficie); }
+/* Escurece a seção de baixo enquanto é coberta */
+.empilhar .camada::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: var(--mascara); opacity: calc(var(--cobre, 0) * 0.6);
+}
+/* A borda da seção que chega projeta sombra sobre a de baixo; a zebra vem colada na frente */
+.empilhar .camada + .camada, .empilhar main > .zebra { box-shadow: 0 -40px 80px -20px var(--sombra-camada); }
+.empilhar main > .zebra { position: relative; }
+/* Medição: sem "sticky" e sem recuo, para o ScrollTrigger e as âncoras lerem as posições reais */
+.medindo .camada { position: static !important; scale: none !important; }
+
+/* Pilotos no celular: foto no alto da tela, o nome sobe sobre a borda da foto, o texto cabe embaixo */
+@media (max-width: 900px) {
+  .piloto-tela { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .piloto-tela .piloto-foto, .piloto--invertido .piloto-foto { order: 0; height: clamp(220px, 36svh, 420px); min-height: 0; }
+  /* A foto se dissolve no fundo da tela (máscara na própria imagem: sem emenda na borda) */
+  .piloto-tela .piloto-foto { background: transparent; }
+  .piloto-tela .piloto-foto img { -webkit-mask-image: linear-gradient(to bottom, var(--mascara) 55%, transparent); mask-image: linear-gradient(to bottom, var(--mascara) 55%, transparent); }
+  .piloto--invertido .piloto-foto img { object-position: 40% 18%; }
+  .piloto-texto, .piloto--invertido .piloto-texto { align-self: start; justify-self: stretch; max-width: none; position: relative; margin-top: -44px; padding: 0 var(--gutter) clamp(24px, 4svh, 40px); }
+  .piloto-nome { font-size: clamp(44px, min(12vw, 7svh), 64px); margin-bottom: var(--e2); }
+  .piloto-funcao { font-size: 12px; margin-bottom: var(--e4); }
+  .piloto-texto > p:not(.piloto-funcao) { font-size: clamp(14px, 1.95svh, 16px); line-height: 1.5; margin-bottom: var(--e3); }
+  .fatos--linha { gap: var(--e3); padding-top: var(--e4); margin-top: var(--e4); }
+  .fatos--linha dt { font-size: 12px; }
+  .fatos--linha dd { font-size: 13px; }
+}
+

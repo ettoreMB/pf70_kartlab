@@ -21,12 +21,74 @@
   /* ── Rolagem suave: Lenis, ligado ao relógio do GSAP ─────────────────── */
   let lenis = null;
   if (movimento && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, anchors: true, stopInertiaOnNavigate: true }); // âncoras respeitam o scroll-padding-top do CSS
+    lenis = new Lenis({ lerp: 0.1, stopInertiaOnNavigate: true }); // âncoras: tratadas abaixo, por causa do empilhamento
     const tique = (t) => lenis.raf(t * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tique);
     gsap.ticker.lagSmoothing(0);
     limpar.push(() => { gsap.ticker.remove(tique); lenis.destroy(); });
+  }
+
+  /* ── Empilhamento: cada seção para quando o fim dela chega ao pé da tela e a próxima sobe por cima ── */
+  // Só com movimento. Sem JavaScript ou com movimento reduzido, a página rola em fluxo normal.
+  const camadas = movimento ? [...document.querySelectorAll("main > section, main > figure")] : [];
+  // Mede a posição real (sem o "sticky") de qualquer elemento; síncrono, nada é pintado no meio
+  const topoNatural = (el) => {
+    html.classList.add("medindo");
+    const y = el.getBoundingClientRect().top + scrollY;
+    html.classList.remove("medindo");
+    return y;
+  };
+  if (camadas.length) {
+    html.classList.add("empilhar");
+    camadas.forEach((c) => c.classList.add("camada"));
+    // Seção mais alta que a tela para com o pé dela no pé da tela; seção curta para no topo
+    const fixarTopos = () => camadas.forEach((c) => { c.style.top = `min(0px, calc(100svh - ${c.offsetHeight}px))`; });
+    fixarTopos();
+    // O ScrollTrigger mede tudo sem o "sticky", para os gatilhos ficarem nas posições reais
+    const antes = () => { html.classList.add("medindo"); fixarTopos(); };
+    const depois = () => html.classList.remove("medindo");
+    ScrollTrigger.addEventListener("refreshInit", antes);
+    ScrollTrigger.addEventListener("refresh", depois);
+    limpar.push(() => { ScrollTrigger.removeEventListener("refreshInit", antes); ScrollTrigger.removeEventListener("refresh", depois); });
+
+    // A seção de baixo escurece e recua um pouco enquanto a próxima a cobre
+    camadas.forEach((c) => {
+      const prox = c.nextElementSibling;
+      if (!prox) return;
+      gsap.fromTo(c, { "--cobre": 0 }, { "--cobre": 1, ease: "none", scrollTrigger: { trigger: prox, start: "top bottom", end: "top top", scrub: true } });
+    });
+
+    // Âncoras do menu: vão para a posição real da seção, mesmo que ela esteja parada por baixo de outra
+    const irParaAncora = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey) return;
+      const id = decodeURIComponent(a.getAttribute("href").slice(1));
+      const alvo = id && document.getElementById(id);
+      if (!alvo) return;
+      e.preventDefault();
+      const y = id === "inicio" ? 0 : Math.max(0, topoNatural(alvo) - 80);
+      if (lenis) lenis.scrollTo(y); else scrollTo({ top: y });
+      history.pushState(null, "", "#" + id);
+      if (!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex", "-1");
+      alvo.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", irParaAncora);
+    limpar.push(() => document.removeEventListener("click", irParaAncora));
+
+    // Teclado: se o foco cair num item que está coberto por outra seção, rola até ele aparecer
+    const mostrarFoco = (e) => {
+      const el = e.target, c = el.closest && el.closest(".camada");
+      if (!c || el === c) return;
+      const r = el.getBoundingClientRect();
+      const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), yc = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+      const visto = document.elementFromPoint(x, yc);
+      if (visto && c.contains(visto) && r.top >= 0 && r.bottom <= innerHeight) return;
+      const y = Math.max(0, topoNatural(el) - innerHeight / 3);
+      if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo({ top: y });
+    };
+    document.addEventListener("focusin", mostrarFoco);
+    limpar.push(() => document.removeEventListener("focusin", mostrarFoco));
   }
 
   /* ── Filme da abertura: a rolagem escolhe o quadro ───────────────────── */
@@ -195,7 +257,7 @@
     // Texto de apoio, linhas e blocos: entram em sequência, 24px abaixo
     const apoio = [
       ".lista-cabeca > p:not(.rotulo)", ".lista-cabeca > .link", ".lista-grupo", ".item",
-      ".piloto-funcao", ".piloto > div > p:not(.piloto-funcao)", ".piloto .fatos",
+      ".pilotos-nomes", ".piloto-funcao", ".piloto-texto > p:not(.piloto-funcao)", ".piloto .fatos",
       ".sobre-texto", ".sobre-grade > div:last-child > p:not(.sobre-texto):not(.numero)", ".numero",
       ".passos li", ".pergunta", ".visita-dados > p:not(.rotulo)", ".visita-dados .acoes", ".fatos--visita",
       ".rodape-logo", ".rodape-grade > div",

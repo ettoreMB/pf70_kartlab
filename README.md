@@ -21,7 +21,7 @@ Abra http://localhost:4173.
 
 ## Movimento
 
-GSAP 3 (ScrollTrigger e SplitText) e Lenis, guardados em `site/assets/vendor`. Com "reduzir movimento" ativado, o site mostra tudo direto no estado final.
+GSAP 3 (ScrollTrigger e SplitText) e Lenis, guardados em `site/assets/vendor`. As seções se empilham: cada uma para quando o fim dela chega ao pé da tela e a próxima sobe por cima. Com "reduzir movimento" ativado, o site mostra tudo direto no estado final.
 
 ## Ainda a trocar
 
